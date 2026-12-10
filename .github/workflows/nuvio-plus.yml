@@ -100,7 +100,7 @@ jobs:
           TAG: ${{ steps.up.outputs.tag }}
         run: |
           set -euo pipefail
-          git clone --quiet --filter=blob:none --branch "${TAG}" \
+          git clone --quiet --branch "${TAG}" \
             "https://github.com/${UPSTREAM_REPO}.git" upstream
           git -C upstream log -1 --format='Upstream commit %H'
 
