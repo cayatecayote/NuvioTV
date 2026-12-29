@@ -1,4 +1,4 @@
-From 785271a0e6f57fb9ae17ed98cd5c5e0ff96b92dd Mon Sep 17 00:00:00 2001
+From d86654b72af3015339876573469a5e4d65c91821 Mon Sep 17 00:00:00 2001
 From: cayatecayote <juanemain@gmail.com>
 Date: Sun, 1 Nov 2026 15:40:23 -0300
 Subject: [PATCH 3/3] feat(updater): check cayatecayote/NuvioTV releases,
@@ -16,10 +16,10 @@ Subject: [PATCH 3/3] feat(updater): check cayatecayote/NuvioTV releases,
  4 files changed, 28 insertions(+), 9 deletions(-)
 
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index d19213134..3ecbbf464 100644
+index e62a29754..d368c42a0 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -177,7 +177,7 @@ android {
+@@ -180,7 +180,7 @@ android {
          buildConfigField("String", "SENTRY_DSN", buildConfigString(sentryDsn))
  
          // In-app updater (GitHub Releases)
@@ -29,10 +29,10 @@ index d19213134..3ecbbf464 100644
      }
  
 diff --git a/app/src/full/java/com/nuvio/tv/updater/UpdateViewModel.kt b/app/src/full/java/com/nuvio/tv/updater/UpdateViewModel.kt
-index 56b363c0f..a536b5dc0 100644
+index e813e7352..ab0e615ab 100644
 --- a/app/src/full/java/com/nuvio/tv/updater/UpdateViewModel.kt
 +++ b/app/src/full/java/com/nuvio/tv/updater/UpdateViewModel.kt
-@@ -73,7 +73,7 @@ class UpdateViewModel @Inject constructor(
+@@ -82,7 +82,7 @@ class UpdateViewModel @Inject constructor(
              downloadStore.clearIfInstalled()
              consumeAutoInstalledUpdate()
              syncBackgroundJobs()
@@ -41,7 +41,7 @@ index 56b363c0f..a536b5dc0 100644
                  checkForUpdates(force = false, showNoUpdateFeedback = false)
              }
          }
-@@ -107,7 +107,7 @@ class UpdateViewModel @Inject constructor(
+@@ -116,7 +116,7 @@ class UpdateViewModel @Inject constructor(
                      val installedUpdate = _uiState.value.installedUpdate?.let { installed ->
                          if (installed.tag == update.tag) update else installed
                      }
@@ -50,7 +50,7 @@ index 56b363c0f..a536b5dc0 100644
                          UpdateJobService.scheduleCheckNow(context)
                      }
                      val shouldShow = UpdateBannerPolicy.shouldShow(
-@@ -211,7 +211,7 @@ class UpdateViewModel @Inject constructor(
+@@ -220,7 +220,7 @@ class UpdateViewModel @Inject constructor(
          viewModelScope.launch {
              updatePreferences.setUpdateBannerEnabled(enabled)
              syncBackgroundJobs()
@@ -59,7 +59,7 @@ index 56b363c0f..a536b5dc0 100644
                  checkForUpdates(force = false, showNoUpdateFeedback = false)
              }
          }
-@@ -241,9 +241,7 @@ class UpdateViewModel @Inject constructor(
+@@ -250,9 +250,7 @@ class UpdateViewModel @Inject constructor(
          viewModelScope.launch {
              downloadStore.clear()
              updatePreferences.setUpdateChannel(channel)
@@ -70,7 +70,7 @@ index 56b363c0f..a536b5dc0 100644
          }
      }
  
-@@ -362,7 +360,6 @@ class UpdateViewModel @Inject constructor(
+@@ -411,7 +409,6 @@ class UpdateViewModel @Inject constructor(
  
      // Background checks run while the banner or automatic installs are on; the idle install job only with the latter.
      private fun syncBackgroundJobs() {
@@ -125,5 +125,5 @@ index 02e9d445c..d9f7516ef 100644
 +    }
  }
 -- 
-2.53.0.windows.1
+2.39.5
 
